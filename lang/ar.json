@@ -1,0 +1,22 @@
+{
+    "dashboard_title": "لوحة تحكم إدارة المكتبة",
+    "switch_lang": "English",
+    "books": "الكتب",
+    "categories": "التصنيفات",
+    "orders": "الطلبيات",
+    "reports": "التقارير",
+    "add_book": "إضافة كتاب",
+    "book_title": "اسم الكتاب",
+    "author": "المؤلف",
+    "category": "التصنيف",
+    "stock": "الكمية المتوفرة",
+    "price": "السعر",
+    "description": "الوصف",
+    "order_status": "حالة الطلب",
+    "payment_status": "حالة الدفع",
+    "preparing": "قيد التحضير",
+    "shipped": "تم الإرسال",
+    "received": "مستلمة",
+    "unpaid": "غير مدفوع",
+    "paid": "مدفوع"
+}

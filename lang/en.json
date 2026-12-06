@@ -1,0 +1,22 @@
+{
+    "dashboard_title": "Library Management Dashboard",
+    "switch_lang": "العربية",
+    "books": "Books",
+    "categories": "Categories",
+    "orders": "Orders",
+    "reports": "Reports",
+    "add_book": "Add Book",
+    "book_title": "Book Title",
+    "author": "Author",
+    "category": "Category",
+    "stock": "Stock Quantity",
+    "price": "Price",
+    "description": "Description",
+    "order_status": "Order Status",
+    "payment_status": "Payment Status",
+    "preparing": "Preparing",
+    "shipped": "Shipped",
+    "received": "Received",
+    "unpaid": "Unpaid",
+    "paid": "Paid"
+}
