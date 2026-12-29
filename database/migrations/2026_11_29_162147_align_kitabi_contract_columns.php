@@ -41,8 +41,15 @@ return new class extends Migration
 
         if (Schema::hasTable('orders')) {
             DB::statement("UPDATE orders SET status = 'sent' WHERE status = 'shipped'");
-            DB::statement("ALTER TABLE orders MODIFY COLUMN status ENUM('preparing', 'sent', 'received') NOT NULL DEFAULT 'preparing'");
-            DB::statement("ALTER TABLE orders MODIFY COLUMN payment_status ENUM('unpaid', 'paid') NOT NULL DEFAULT 'unpaid'");
+            if (DB::getDriverName() === 'mysql') {
+                DB::statement("ALTER TABLE orders MODIFY COLUMN status ENUM('preparing', 'sent', 'received') NOT NULL DEFAULT 'preparing'");
+                DB::statement("ALTER TABLE orders MODIFY COLUMN payment_status ENUM('unpaid', 'paid') NOT NULL DEFAULT 'unpaid'");
+            } else {
+                Schema::table('orders', function (Blueprint $table) {
+                    $table->string('status', 32)->default('preparing')->change();
+                    $table->string('payment_status', 32)->default('unpaid')->change();
+                });
+            }
         }
     }
 

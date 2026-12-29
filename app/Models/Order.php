@@ -11,7 +11,10 @@ class Order extends Model
         'user_id',
         'location_details',
         'payment_info',
+        'payment_method',
+        'transaction_reference',
         'status',
+        'rejection_reason',
         'payment_status',
         'stock_deducted',
     ];

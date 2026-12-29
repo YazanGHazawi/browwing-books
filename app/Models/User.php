@@ -19,8 +19,12 @@ class User extends Authenticatable
         'role',
         'locale',
         'location_details',
+        'latitude',
+        'longitude',
         'payment_info',
+        'wallet_balance',
         'avatar_url',
+        'sham_cash_image_url',
         'fcm_token',
     ];
 
@@ -32,7 +36,10 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'password' => 'hashed',
+            'password'       => 'hashed',
+            'latitude'       => 'float',
+            'longitude'      => 'float',
+            'wallet_balance' => 'float',
         ];
     }
 
@@ -59,5 +66,15 @@ class User extends Authenticatable
     public function favorites()
     {
         return $this->belongsToMany(Book::class, 'favorites')->withTimestamps();
+    }
+
+    public function walletTopupRequests()
+    {
+        return $this->hasMany(WalletTopupRequest::class);
+    }
+
+    public function walletTransactions()
+    {
+        return $this->hasMany(WalletTransaction::class);
     }
 }

@@ -50,6 +50,7 @@ class ReportController extends Controller
             'preparing' => $orders->where('status', 'preparing')->count(),
             'sent'      => $orders->where('status', 'sent')->count(),
             'received'  => $orders->where('status', 'received')->count(),
+            'rejected'  => $orders->where('status', 'rejected')->count(),
         ];
 
         $timeSeries = $orders

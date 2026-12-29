@@ -3,14 +3,23 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\ReturnReminderService;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\DatabaseNotification;
 
 class NotificationController extends Controller
 {
+    public function __construct(
+        protected ReturnReminderService $returnReminderService
+    ) {}
+
     public function index(Request $request)
     {
         $user = $request->user();
+
+        if (! $user->isOwner()) {
+            $this->returnReminderService->syncForBorrower($user);
+        }
 
         $items = $user->notifications()->latest()->get()->map(function (DatabaseNotification $n) use ($user) {
             return $this->formatNotification($n, $user->role);
@@ -18,6 +27,45 @@ class NotificationController extends Controller
 
         return response()->json([
             'data' => $items,
+        ]);
+    }
+
+    public function checkDeadlines(Request $request)
+    {
+        $user = $request->user();
+
+        if (! $user->isOwner()) {
+            $this->returnReminderService->syncForBorrower($user);
+
+            $urgent = $user->unreadNotifications()
+                ->latest()
+                ->get()
+                ->filter(function (DatabaseNotification $n) {
+                    $data = is_array($n->data) ? $n->data : [];
+                    return ($data['type'] ?? null) === 'return_reminder';
+                })
+                ->map(fn (DatabaseNotification $n) => $this->formatNotification($n, $user->role))
+                ->values()
+                ->all();
+
+            return response()->json([
+                'data' => $urgent,
+            ]);
+        }
+
+        $urgentOwner = $user->unreadNotifications()
+            ->latest()
+            ->get()
+            ->filter(function (DatabaseNotification $n) {
+                $data = is_array($n->data) ? $n->data : [];
+                return in_array($data['type'] ?? null, ['new_order', 'wallet_topup_request'], true);
+            })
+            ->map(fn (DatabaseNotification $n) => $this->formatNotification($n, $user->role))
+            ->values()
+            ->all();
+
+        return response()->json([
+            'data' => $urgentOwner,
         ]);
     }
 

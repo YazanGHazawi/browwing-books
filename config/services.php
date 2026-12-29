@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    'otp' => [
+        'driver'          => env('OTP_DRIVER', 'log'), // 'log' | 'webhook'
+        'webhook_url'     => env('OTP_WEBHOOK_URL'),
+        'webhook_token'   => env('OTP_WEBHOOK_TOKEN'),
+        'expires_seconds' => (int) env('OTP_EXPIRES_SECONDS', 300),
+        'resend_seconds'  => (int) env('OTP_RESEND_SECONDS', 60),
+        'max_attempts'    => (int) env('OTP_MAX_ATTEMPTS', 5),
+        'lockout_seconds' => (int) env('OTP_LOCKOUT_SECONDS', 900),
+    ],
+
 ];
